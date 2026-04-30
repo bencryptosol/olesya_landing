@@ -2,11 +2,11 @@
 // BLOCK 6 — LESSONS + FOOTER
 
 const LESSONS = [
-  { n: "01", text: "Прямой диалог лидеров критичен для предотвращения эскалации." },
-  { n: "02", text: "Многосторонние институты создают стабильные правила игры." },
-  { n: "03", text: "Экономический и культурный обмен снижает уровень идеологизации конфликта." },
-  { n: "04", text: "Контроль над вооружениями работает только при взаимной прозрачности." },
-  { n: "05", text: "Разрядка — это всегда комплекс: дипломатия + экономика + гуманитарные связи." },
+  { n: "01", text: "Direct dialogue between leaders is critical to prevent escalation." },
+  { n: "02", text: "Multilateral institutions create stable rules of the game." },
+  { n: "03", text: "Economic and cultural exchange reduces the ideological intensity of conflict." },
+  { n: "04", text: "Arms control works only under mutual transparency." },
+  { n: "05", text: "Détente is always a package: diplomacy + economy + humanitarian ties." },
 ];
 
 function CWLessons() {
@@ -27,10 +27,10 @@ function CWLessons() {
     <>
       <section id="lessons" ref={sectionRef} style={lessonStyles.section}>
         <div style={lessonStyles.inner}>
-          <div className="cw-fade" style={lessonStyles.sectionLabel}>06 — УРОКИ ДЛЯ СОВРЕМЕННОСТИ</div>
+          <div className="cw-fade" style={lessonStyles.sectionLabel}>06 — LESSONS FOR TODAY</div>
 
           <h2 className="cw-fade" style={lessonStyles.headline}>
-            ЧТО МЫ МОЖЕМ<br />ВЗЯТЬ ИЗ ЭТОГО<br />ОПЫТА
+            WHAT WE CAN<br />TAKE FROM THIS<br />EXPERIENCE
           </h2>
 
           {/* Numbered lessons */}
@@ -53,7 +53,7 @@ function CWLessons() {
           <div style={lessonStyles.quoteInner}>
             <div style={lessonStyles.quoteMark}>"</div>
             <blockquote style={lessonStyles.quote}>
-              Опыт Холодной войны остаётся ориентиром: история не повторяется, но рифмуется.
+              The experience of the Cold War remains a reference: history does not repeat itself, but it rhymes.
             </blockquote>
           </div>
         </div>
@@ -63,29 +63,29 @@ function CWLessons() {
       <footer style={footerStyles.footer}>
         <div style={footerStyles.top}>
           <div style={footerStyles.col}>
-            <div style={footerStyles.colLabel}>УНИВЕРСИТЕТ</div>
-            <div style={footerStyles.colVal}>АГУ им. В.Н. Татищева<br />Астрахань, 2026</div>
+            <div style={footerStyles.colLabel}>UNIVERSITY</div>
+            <div style={footerStyles.colVal}>ASU named after V.N. Tatishchev<br />Astrakhan, 2026</div>
           </div>
           <div style={{ ...footerStyles.col, textAlign: "center", alignItems: "center" }}>
-            <div style={footerStyles.colLabel}>АВТОРЫ ПРОЕКТА</div>
+            <div style={footerStyles.colLabel}>PROJECT AUTHORS</div>
             <div style={footerStyles.team}>
-              {["Жигота О.Р.", "Аксеитов Д.Р.", "Богдалова Е.Д.", "Калугина Д.В."].map(a => (
+              {["Zhigota O.R.", "Akseitov D.R.", "Bogdalova E.D.", "Kalugina D.V."].map(a => (
                 <span key={a} style={footerStyles.teamMember}>{a}</span>
               ))}
             </div>
           </div>
           <div style={{ ...footerStyles.col, textAlign: "right", alignItems: "flex-end" }}>
-            <div style={footerStyles.colLabel}>КУРАТОР</div>
-            <div style={footerStyles.colVal}>Колтунова А.Н.<br /><span style={{ opacity: 0.5 }}>Ассистент кафедры истории</span></div>
+            <div style={footerStyles.colLabel}>SUPERVISOR</div>
+            <div style={footerStyles.colVal}>Koltunova A.N.<br /><span style={{ opacity: 0.5 }}>Assistant, Department of History</span></div>
           </div>
         </div>
 
         <div style={footerStyles.divider} />
 
         <div style={footerStyles.bottom}>
-          <span style={footerStyles.bottomText}>ХОЛОДНАЯ ВОЙНА: ОПЫТ КОНФРОНТАЦИИ И ПУТИ ПРЕОДОЛЕНИЯ</span>
-          <span style={footerStyles.bottomText}>ИСТОРИЯ × АНГЛИЙСКИЙ × IT</span>
-          <span style={footerStyles.bottomText}>МЕЖДИСЦИПЛИНАРНЫЙ ПРОЕКТ — 2026</span>
+          <span style={footerStyles.bottomText}>COLD WAR: EXPERIENCE OF CONFRONTATION AND PATHS TO OVERCOMING</span>
+          <span style={footerStyles.bottomText}>HISTORY × ENGLISH × IT</span>
+          <span style={footerStyles.bottomText}>INTERDISCIPLINARY PROJECT — 2026</span>
         </div>
       </footer>
     </>

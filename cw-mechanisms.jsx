@@ -4,21 +4,21 @@
 const MECHANISMS = [
   {
     num: "01",
-    title: "ДИПЛОМАТИЯ",
-    short: "Прямые саммиты лидеров как главный инструмент разрядки.",
-    detail: "Женева 1985, Рейкьявик 1986 — поворотные встречи, изменившие ход истории. Договоры ОСВ-1 (1972) и ОСВ-2 (1979) ограничили стратегические вооружения. Договор о запрете ядерных испытаний (1963). Площадка ООН как нейтральное пространство переговоров.",
+    title: "DIPLOMACY",
+    short: "Direct leader summits as the main instrument of détente.",
+    detail: "Geneva 1985, Reykjavík 1986 — pivotal meetings that changed the course of history. The SALT I (1972) and SALT II (1979) treaties limited strategic arms. The Partial Nuclear Test Ban Treaty (1963). The UN as a neutral negotiating space.",
   },
   {
     num: "02",
-    title: "ЭКОНОМИКА И ГУМАНИТАРНЫЙ ОБМЕН",
-    short: "Сотрудничество, размывающее идеологические барьеры.",
-    detail: "Хельсинкский заключительный акт 1975 г. — четыре «корзины»: безопасность, экономика и наука, гуманитарные связи, мониторинг выполнения. Лейси–Зарубинское соглашение 1958 г. о культурно-научных обменах между США и СССР. Контакты людей — самый устойчивый мост через идеологическую пропасть.",
+    title: "ECONOMY AND HUMANITARIAN EXCHANGE",
+    short: "Cooperation that erodes ideological barriers.",
+    detail: "The Helsinki Final Act of 1975 — four «baskets»: security, economy and science, humanitarian ties, monitoring of compliance. The Lacy–Zarubin Agreement of 1958 on cultural-scientific exchanges between the USA and USSR. People-to-people contact — the most resilient bridge across the ideological divide.",
   },
   {
     num: "03",
-    title: "КОНТРОЛЬ И ПРОЗРАЧНОСТЬ",
-    short: "Верификация как валюта доверия между противниками.",
-    detail: "Системы взаимной верификации, инспекции на местах, обмен данными о вооружениях. Механизмы предотвращения инцидентов на море и в воздухе (1972). Горячая линия Москва–Вашингтон (1963). Прозрачность — не слабость, а структурная основа стабильности.",
+    title: "CONTROL AND TRANSPARENCY",
+    short: "Verification as the currency of trust between adversaries.",
+    detail: "Mutual verification systems, on-site inspections, exchange of arms data. Mechanisms to prevent incidents at sea and in the air (1972). The Moscow–Washington hotline (1963). Transparency is not weakness — it is the structural basis of stability.",
   },
 ];
 
@@ -74,15 +74,15 @@ function CWMechanisms() {
   return (
     <section id="mechanisms" ref={sectionRef} style={mechStyles.section}>
       <div style={mechStyles.inner}>
-        <div className="cw-fade" style={mechStyles.sectionLabel}>05 — МЕХАНИЗМЫ ПРЕОДОЛЕНИЯ</div>
+        <div className="cw-fade" style={mechStyles.sectionLabel}>05 — MECHANISMS OF OVERCOMING</div>
 
         <h2 className="cw-fade" style={mechStyles.headline}>
-          ОТ КОНФРОНТАЦИИ<br />К ДИАЛОГУ
+          FROM CONFRONTATION<br />TO DIALOGUE
         </h2>
 
         <p className="cw-fade" style={mechStyles.lead}>
-          Три направления, превративших конфронтацию в управляемое противостояние.
-          <br />Нажмите на карточку, чтобы раскрыть.
+          Three tracks that turned confrontation into managed competition.
+          <br />Click a card to expand.
         </p>
 
         <div className="cw-fade" style={mechStyles.cardsGrid}>

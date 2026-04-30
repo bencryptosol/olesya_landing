@@ -19,10 +19,10 @@ function useCountUp(target, inView, duration = 1800) {
 }
 
 const STATS = [
-  { value: 70000, suffix: "+", label: "ядерных боеголовок", sub: "на пике гонки вооружений, 1986 г." },
-  { value: 13, suffix: "", label: "дней", sub: "Карибский кризис — самый близкий момент к ядерной войне" },
-  { value: 2, suffix: " мин", label: "до полуночи", sub: "настройка «Часов Судного дня» на пике (1953)" },
-  { value: 45, suffix: " лет", label: "противостояния", sub: "длилась эпоха биполярного конфронтации" },
+  { value: 70000, suffix: "+", label: "nuclear warheads", sub: "at the peak of the arms race, 1986" },
+  { value: 13, suffix: "", label: "days", sub: "Cuban Missile Crisis — the closest moment to nuclear war" },
+  { value: 2, suffix: " min", label: "to midnight", sub: "Doomsday Clock setting at its peak (1953)" },
+  { value: 45, suffix: " yrs", label: "of confrontation", sub: "the duration of the bipolar standoff" },
 ];
 
 function StatCard({ value, suffix, label, sub, inView }) {
@@ -30,7 +30,7 @@ function StatCard({ value, suffix, label, sub, inView }) {
   return (
     <div style={nucStyles.statCard}>
       <div style={nucStyles.statNumber}>
-        {display.toLocaleString("ru-RU")}{suffix}
+        {display.toLocaleString("en-US")}{suffix}
       </div>
       <div style={nucStyles.statLabel}>{label}</div>
       <div style={nucStyles.statSub}>{sub}</div>
@@ -67,10 +67,10 @@ function CWNuclear() {
   return (
     <section id="nuclear" ref={sectionRef} style={nucStyles.section}>
       <div style={nucStyles.inner}>
-        <div className="cw-fade" style={nucStyles.sectionLabel}>04 — ЯДЕРНОЕ СДЕРЖИВАНИЕ</div>
+        <div className="cw-fade" style={nucStyles.sectionLabel}>04 — NUCLEAR DETERRENCE</div>
 
         <h2 className="cw-fade" style={nucStyles.headline}>
-          БАЛАНС<br />НА ГРАНИ
+          BALANCE<br />ON THE EDGE
         </h2>
 
         {/* Pulse line */}
@@ -88,12 +88,12 @@ function CWNuclear() {
 
         {/* MAD doctrine text */}
         <div className="cw-fade" style={nucStyles.doctrine}>
-          <div style={nucStyles.doctrinePre}>Доктрина MAD</div>
+          <div style={nucStyles.doctrinePre}>MAD Doctrine</div>
           <p style={nucStyles.doctrineText}>
-            Доктрина взаимного гарантированного уничтожения парадоксальным образом стала
-            фактором сдерживания: способность ответного удара делала первый удар
-            самоубийственным. Из этого парадокса родилась вся дальнейшая архитектура
-            контроля над вооружениями.
+            The doctrine of mutual assured destruction paradoxically became a
+            factor of deterrence: second-strike capability made a first strike
+            suicidal. Out of this paradox grew the entire subsequent architecture
+            of arms control.
           </p>
         </div>
       </div>

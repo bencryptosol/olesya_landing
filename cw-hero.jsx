@@ -36,15 +36,15 @@ function CWHero() {
     <section style={heroStyles.section}>
       {/* Top-left label */}
       <div style={heroStyles.topLabel}>
-        <span>МЕЖДИСЦИПЛИНАРНЫЙ ПРОЕКТ</span>
+        <span>INTERDISCIPLINARY PROJECT</span>
         <span style={{ margin: "0 12px", opacity: 0.4 }}>—</span>
         <span>2026</span>
       </div>
 
       {/* Oversized headline rows */}
-      <div style={heroStyles.headlineWrap} aria-label="Холодная война: Опыт Конфронтации">
-        <div style={heroStyles.headlineRow1} className="cw-clip-reveal">ХОЛОДНАЯ</div>
-        <div style={heroStyles.headlineRow2} className="cw-clip-reveal" style2={{animationDelay:"0.15s"}}>ВОЙНА</div>
+      <div style={heroStyles.headlineWrap} aria-label="Cold War: The Experience of Confrontation">
+        <div style={heroStyles.headlineRow1} className="cw-clip-reveal">COLD</div>
+        <div style={heroStyles.headlineRow2} className="cw-clip-reveal" style2={{animationDelay:"0.15s"}}>WAR</div>
       </div>
 
       {/* Center floating gallery */}
@@ -78,11 +78,11 @@ function CWHero() {
 
       {/* Bottom-left: location + description + scroll */}
       <div style={heroStyles.bottomLeft}>
-        <div style={heroStyles.locationLabel}>АСТРАХАНЬ, АГУ ИМ. В.Н. ТАТИЩЕВА</div>
+        <div style={heroStyles.locationLabel}>ASTRAKHAN, ASU NAMED AFTER V.N. TATISHCHEV</div>
         <div style={heroStyles.bottomDesc}>
-          Исследование природы биполярного противостояния XX века
-          и поиск механизмов преодоления глобальных конфликтов
-          через призму современности.
+          A study of the nature of the 20th-century bipolar
+          confrontation and a search for mechanisms to overcome
+          global conflicts through the prism of the present.
         </div>
 
       </div>

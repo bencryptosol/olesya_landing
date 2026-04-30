@@ -22,18 +22,18 @@ function CWOrigins() {
       <div style={originsStyles.inner}>
         {/* Section label */}
         <div className="cw-fade" style={originsStyles.sectionLabel}>
-          02 — ИСТОКИ ПРОТИВОСТОЯНИЯ (1946–1947)
+          02 — ORIGINS OF THE CONFRONTATION (1946–1947)
         </div>
 
         {/* Big headline */}
         <h2 className="cw-fade" style={originsStyles.headline}>
-          ДВА МИРА.<br />ДВЕ СИСТЕМЫ.
+          TWO WORLDS.<br />TWO SYSTEMS.
         </h2>
 
         {/* Lead paragraph */}
         <p className="cw-fade" style={originsStyles.lead}>
-          После Второй мировой мир раскололся между двумя сверхдержавами
-          с несовместимыми моделями устройства общества.
+          After World War II the world split between two superpowers
+          with incompatible models of social organization.
         </p>
 
         {/* Two-column confrontation */}
@@ -43,25 +43,25 @@ function CWOrigins() {
 
           {/* West */}
           <div style={originsStyles.col}>
-            <div style={originsStyles.colLabel}>ЗАПАД</div>
-            <div style={originsStyles.colSide}>США + Союзники</div>
+            <div style={originsStyles.colLabel}>WEST</div>
+            <div style={originsStyles.colSide}>USA + Allies</div>
             <ul style={originsStyles.list}>
-              <li>Рыночная экономика</li>
-              <li>Частная собственность</li>
-              <li>Многопартийность</li>
-              <li>Индивидуальные свободы</li>
+              <li>Market economy</li>
+              <li>Private property</li>
+              <li>Multiparty system</li>
+              <li>Individual freedoms</li>
             </ul>
           </div>
 
           {/* East */}
           <div style={{ ...originsStyles.col, textAlign: "right", alignItems: "flex-end" }}>
-            <div style={originsStyles.colLabel}>ВОСТОК</div>
-            <div style={originsStyles.colSide}>СССР + Восточный блок</div>
+            <div style={originsStyles.colLabel}>EAST</div>
+            <div style={originsStyles.colSide}>USSR + Eastern Bloc</div>
             <ul style={{ ...originsStyles.list, alignItems: "flex-end" }}>
-              <li>Государственный контроль экономики</li>
-              <li>Коллективная собственность</li>
-              <li>Плановое производство</li>
-              <li>Однопартийность</li>
+              <li>State-controlled economy</li>
+              <li>Collective ownership</li>
+              <li>Planned production</li>
+              <li>One-party system</li>
             </ul>
           </div>
         </div>
@@ -69,10 +69,10 @@ function CWOrigins() {
         {/* Key dates grid */}
         <div className="cw-fade" style={originsStyles.datesGrid}>
           {[
-            { year: "1946", label: "«Железный занавес»", desc: "Фултонская речь Черчилля, 5 марта — идеологическая граница в Европе." },
-            { year: "1947", label: "Доктрина Трумэна", desc: "12 марта — официальный курс на сдерживание коммунизма, военная и экономическая помощь." },
-            { year: "1948", label: "План Маршалла", desc: "Экономическое восстановление Западной Европы против советского СЭВ." },
-            { year: "1949", label: "НАТО", desc: "Военный альянс Запада — ответ: Варшавский договор (1955)." },
+            { year: "1946", label: "«Iron Curtain»", desc: "Churchill's Fulton speech, March 5 — the ideological border across Europe." },
+            { year: "1947", label: "Truman Doctrine", desc: "March 12 — the official course of containing communism, with military and economic aid." },
+            { year: "1948", label: "Marshall Plan", desc: "Economic recovery of Western Europe — counterweight to the Soviet COMECON." },
+            { year: "1949", label: "NATO", desc: "Western military alliance — countered by the Warsaw Pact (1955)." },
           ].map(({ year, label, desc }) => (
             <div key={year} style={originsStyles.dateCard}>
               <div style={originsStyles.dateYear}>{year}</div>
