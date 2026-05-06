@@ -63,6 +63,28 @@
     }
     .nav-links a:hover { opacity: 1; }
 
+    .nav-cta {
+      pointer-events: all;
+      font-family: var(--font);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      font-weight: 600;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink);
+      background: transparent;
+      border: 1px solid rgba(13,13,11,0.5);
+      padding: 8px 16px;
+      margin-left: 28px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .nav-cta:hover {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
     /* ── Custom cursor ── */
     .cw-cursor {
       position: fixed;
@@ -149,6 +171,7 @@
       <a href="#mechanisms">Dialogue</a>
       <a href="#lessons">Lessons</a>
     </div>
+    <a href="#register" class="nav-cta">Register</a>
   </nav>
 
   <!-- React root -->
