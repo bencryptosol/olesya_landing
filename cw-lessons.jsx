@@ -181,7 +181,7 @@ const footerStyles = {
   },
   top: {
     display: "grid",
-    gridTemplateColumns: "1fr 1fr 1fr",
+    gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
     gap: 24,
     marginBottom: 40,
   },

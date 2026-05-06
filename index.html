@@ -268,6 +268,75 @@
     /* ── Mobile simplifications ── */
     @media (max-width: 768px) {
       .cw-cursor, .cw-cursor-ring { display: none; }
+
+      /* Nav: compact, allow wrap, hide some links */
+      nav {
+        padding: 14px 18px !important;
+        gap: 12px;
+      }
+      .nav-logo { font-size: 9px !important; }
+      .nav-links { gap: 14px !important; flex-wrap: wrap; justify-content: flex-end; max-width: 60vw; }
+      .nav-links a { font-size: 9px !important; letter-spacing: 0.08em !important; }
+      .nav-cta {
+        margin-left: 0 !important;
+        padding: 6px 10px !important;
+        font-size: 9px !important;
+        letter-spacing: 0.08em !important;
+      }
+
+      /* Hero: keep gallery centered, reposition labels, shrink headline */
+      .cw-hero { padding: 80px 18px 40px !important; min-height: auto !important; }
+      .cw-hero-top {
+        position: static !important;
+        margin-bottom: 18px;
+        font-size: 10px !important;
+      }
+      .cw-hero-headline {
+        position: static !important;
+        margin-bottom: 24px;
+      }
+      .cw-hero-headline > div {
+        font-size: clamp(56px, 22vw, 110px) !important;
+      }
+      .cw-hero-gallery {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        transform: none !important;
+        width: 100% !important;
+        height: 60vw !important;
+        max-height: 420px;
+        margin: 0 0 32px !important;
+      }
+      .cw-hero-bottom {
+        position: static !important;
+      }
+      .cw-hero-bottom > div:last-child {
+        max-width: 100% !important;
+        font-size: 13px !important;
+      }
+
+      /* Origins: stack East / West, hide center divider */
+      .cw-origins-cols {
+        grid-template-columns: 1fr !important;
+        gap: 32px !important;
+      }
+      .cw-origins-divider { display: none !important; }
+      .cw-origins-col-east {
+        text-align: left !important;
+        align-items: flex-start !important;
+      }
+      .cw-origins-list-east { align-items: flex-start !important; }
+
+      /* Auth modal: tighter on small screens */
+      .auth-modal { padding: 40px 22px !important; }
+
+      /* Section padding tightening (generic) */
+      section { padding-left: 18px !important; padding-right: 18px !important; }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links { display: none !important; }
     }
   </style>
 </head>

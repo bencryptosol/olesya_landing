@@ -33,16 +33,16 @@ function CWHero() {
   }, []);
 
   return (
-    <section style={heroStyles.section}>
+    <section className="cw-hero" style={heroStyles.section}>
       {/* Top-left label */}
-      <div style={heroStyles.topLabel}>
+      <div className="cw-hero-top" style={heroStyles.topLabel}>
         <span>INTERDISCIPLINARY PROJECT</span>
         <span style={{ margin: "0 12px", opacity: 0.4 }}>—</span>
         <span>2026</span>
       </div>
 
       {/* Oversized headline rows */}
-      <div style={heroStyles.headlineWrap} aria-label="Cold War: The Experience of Confrontation">
+      <div className="cw-hero-headline" style={heroStyles.headlineWrap} aria-label="Cold War: The Experience of Confrontation">
         <div style={heroStyles.headlineRow1} className="cw-clip-reveal">COLD</div>
         <div style={heroStyles.headlineRow2} className="cw-clip-reveal" style2={{animationDelay:"0.15s"}}>WAR</div>
       </div>
@@ -54,6 +54,7 @@ function CWHero() {
           ...heroStyles.gallery,
           transform: `translateY(${-parallaxY}px)`,
         }}
+        className="cw-hero-gallery"
         aria-hidden="true"
       >
         {PHOTOS.map((src, i) => (
@@ -77,7 +78,7 @@ function CWHero() {
       </div>
 
       {/* Bottom-left: location + description + scroll */}
-      <div style={heroStyles.bottomLeft}>
+      <div className="cw-hero-bottom" style={heroStyles.bottomLeft}>
         <div style={heroStyles.locationLabel}>ASTRAKHAN, ASU NAMED AFTER V.N. TATISHCHEV</div>
         <div style={heroStyles.bottomDesc}>
           A study of the nature of the 20th-century bipolar

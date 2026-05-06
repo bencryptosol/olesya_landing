@@ -37,9 +37,9 @@ function CWOrigins() {
         </p>
 
         {/* Two-column confrontation */}
-        <div className="cw-fade" style={originsStyles.columns}>
+        <div className="cw-fade cw-origins-cols" style={originsStyles.columns}>
           {/* Divider line */}
-          <div style={originsStyles.divider} />
+          <div className="cw-origins-divider" style={originsStyles.divider} />
 
           {/* West */}
           <div style={originsStyles.col}>
@@ -54,10 +54,10 @@ function CWOrigins() {
           </div>
 
           {/* East */}
-          <div style={{ ...originsStyles.col, textAlign: "right", alignItems: "flex-end" }}>
+          <div className="cw-origins-col-east" style={{ ...originsStyles.col, textAlign: "right", alignItems: "flex-end" }}>
             <div style={originsStyles.colLabel}>EAST</div>
             <div style={originsStyles.colSide}>USSR + Eastern Bloc</div>
-            <ul style={{ ...originsStyles.list, alignItems: "flex-end" }}>
+            <ul className="cw-origins-list-east" style={{ ...originsStyles.list, alignItems: "flex-end" }}>
               <li>State-controlled economy</li>
               <li>Collective ownership</li>
               <li>Planned production</li>
