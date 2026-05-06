@@ -85,6 +85,122 @@
       border-color: var(--ink);
     }
 
+    /* ── Auth modal ── */
+    .auth-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(13,13,11,0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .auth-overlay.is-open { display: flex; opacity: 1; }
+
+    .auth-modal {
+      background: var(--bg);
+      width: min(420px, 92vw);
+      padding: 48px clamp(28px, 5vw, 48px);
+      position: relative;
+      border: 1px solid rgba(13,13,11,0.15);
+      transform: translateY(12px);
+      transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
+    }
+    .auth-overlay.is-open .auth-modal { transform: translateY(0); }
+
+    .auth-close {
+      position: absolute;
+      top: 16px; right: 16px;
+      width: 32px; height: 32px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      color: var(--ink);
+      opacity: 0.5;
+      transition: opacity 0.2s;
+    }
+    .auth-close:hover { opacity: 1; }
+
+    .auth-tabs {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid rgba(13,13,11,0.15);
+    }
+    .auth-tab {
+      font-family: var(--font);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      font-weight: 600;
+      text-transform: uppercase;
+      background: transparent;
+      border: none;
+      padding: 0 0 12px 0;
+      cursor: pointer;
+      color: var(--ink);
+      opacity: 0.4;
+      border-bottom: 1px solid transparent;
+      margin-bottom: -1px;
+      transition: opacity 0.2s, border-color 0.2s;
+    }
+    .auth-tab.is-active {
+      opacity: 1;
+      border-bottom-color: var(--ink);
+    }
+
+    .auth-form { display: flex; flex-direction: column; gap: 18px; }
+    .auth-form.is-hidden { display: none; }
+
+    .auth-field { display: flex; flex-direction: column; gap: 6px; }
+    .auth-field label {
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 600;
+      opacity: 0.55;
+    }
+    .auth-field input {
+      font-family: var(--font);
+      font-size: 14px;
+      color: var(--ink);
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(13,13,11,0.3);
+      padding: 8px 0;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .auth-field input:focus { border-bottom-color: var(--ink); }
+
+    .auth-submit {
+      margin-top: 8px;
+      font-family: var(--font);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--bg);
+      border: 1px solid var(--ink);
+      padding: 14px 20px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .auth-submit:hover { background: transparent; color: var(--ink); }
+
+    .auth-msg {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      opacity: 0.7;
+      margin-top: 4px;
+      min-height: 14px;
+    }
+
     /* ── Custom cursor ── */
     .cw-cursor {
       position: fixed;
@@ -171,8 +287,50 @@
       <a href="#mechanisms">Dialogue</a>
       <a href="#lessons">Lessons</a>
     </div>
-    <a href="#register" class="nav-cta">Register</a>
+    <button type="button" class="nav-cta" id="authOpen">Register</button>
   </nav>
+
+  <!-- Auth modal -->
+  <div class="auth-overlay" id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="auth-modal">
+      <button type="button" class="auth-close" id="authClose" aria-label="Close">✕</button>
+
+      <div class="auth-tabs" id="authTitle">
+        <button type="button" class="auth-tab is-active" data-tab="register">Register</button>
+        <button type="button" class="auth-tab" data-tab="login">Sign in</button>
+      </div>
+
+      <form class="auth-form" id="formRegister" novalidate>
+        <div class="auth-field">
+          <label for="regName">Name</label>
+          <input id="regName" type="text" autocomplete="name" required />
+        </div>
+        <div class="auth-field">
+          <label for="regEmail">Email</label>
+          <input id="regEmail" type="email" autocomplete="email" required />
+        </div>
+        <div class="auth-field">
+          <label for="regPassword">Password</label>
+          <input id="regPassword" type="password" autocomplete="new-password" minlength="6" required />
+        </div>
+        <button type="submit" class="auth-submit">Create account</button>
+        <div class="auth-msg" id="regMsg"></div>
+      </form>
+
+      <form class="auth-form is-hidden" id="formLogin" novalidate>
+        <div class="auth-field">
+          <label for="logEmail">Email</label>
+          <input id="logEmail" type="email" autocomplete="email" required />
+        </div>
+        <div class="auth-field">
+          <label for="logPassword">Password</label>
+          <input id="logPassword" type="password" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="auth-submit">Sign in</button>
+        <div class="auth-msg" id="logMsg"></div>
+      </form>
+    </div>
+  </div>
 
   <!-- React root -->
   <div id="root"></div>
@@ -245,6 +403,91 @@
         ring.style.height   = "36px";
       }
     });
+
+    // Auth modal logic
+    (function() {
+      const overlay = document.getElementById("authOverlay");
+      const openBtn = document.getElementById("authOpen");
+      const closeBtn = document.getElementById("authClose");
+      const tabs = document.querySelectorAll(".auth-tab");
+      const formRegister = document.getElementById("formRegister");
+      const formLogin = document.getElementById("formLogin");
+      const regMsg = document.getElementById("regMsg");
+      const logMsg = document.getElementById("logMsg");
+
+      function open() {
+        overlay.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+      }
+      function close() {
+        overlay.classList.remove("is-open");
+        document.body.style.overflow = "";
+        regMsg.textContent = "";
+        logMsg.textContent = "";
+      }
+      function switchTab(name) {
+        tabs.forEach(t => t.classList.toggle("is-active", t.dataset.tab === name));
+        formRegister.classList.toggle("is-hidden", name !== "register");
+        formLogin.classList.toggle("is-hidden", name !== "login");
+      }
+
+      openBtn.addEventListener("click", open);
+      closeBtn.addEventListener("click", close);
+      overlay.addEventListener("click", e => { if (e.target === overlay) close(); });
+      document.addEventListener("keydown", e => { if (e.key === "Escape" && overlay.classList.contains("is-open")) close(); });
+      tabs.forEach(t => t.addEventListener("click", () => switchTab(t.dataset.tab)));
+
+      function getUsers() {
+        try { return JSON.parse(localStorage.getItem("cw_users") || "[]"); }
+        catch { return []; }
+      }
+      function saveUsers(users) {
+        localStorage.setItem("cw_users", JSON.stringify(users));
+      }
+
+      formRegister.addEventListener("submit", e => {
+        e.preventDefault();
+        const name = document.getElementById("regName").value.trim();
+        const email = document.getElementById("regEmail").value.trim().toLowerCase();
+        const password = document.getElementById("regPassword").value;
+        if (!name || !email || password.length < 6) {
+          regMsg.textContent = "Fill all fields (password ≥ 6 chars).";
+          return;
+        }
+        const users = getUsers();
+        if (users.some(u => u.email === email)) {
+          regMsg.textContent = "User with this email already exists.";
+          return;
+        }
+        users.push({ name, email, password });
+        saveUsers(users);
+        localStorage.setItem("cw_session", email);
+        regMsg.textContent = "Account created. Welcome, " + name + "!";
+        setTimeout(close, 900);
+      });
+
+      formLogin.addEventListener("submit", e => {
+        e.preventDefault();
+        const email = document.getElementById("logEmail").value.trim().toLowerCase();
+        const password = document.getElementById("logPassword").value;
+        const user = getUsers().find(u => u.email === email && u.password === password);
+        if (!user) {
+          logMsg.textContent = "Invalid email or password.";
+          return;
+        }
+        localStorage.setItem("cw_session", email);
+        logMsg.textContent = "Signed in. Welcome back, " + user.name + "!";
+        setTimeout(close, 900);
+      });
+
+      // Reflect session in nav button
+      const session = localStorage.getItem("cw_session");
+      if (session) {
+        const users = getUsers();
+        const u = users.find(x => x.email === session);
+        if (u) openBtn.textContent = u.name.split(" ")[0];
+      }
+    })();
 
     // Smooth scroll for nav anchors (fallback)
     document.querySelectorAll('a[href^="#"]').forEach(a => {
